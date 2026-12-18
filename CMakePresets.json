@@ -1,0 +1,44 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "desktop",
+            "inherits": "base",
+            "displayName": "Desktop Debug",
+            "cacheVariables": {
+                "PLATFORM": "Desktop",
+                "GLFW_BUILD_X11": false,
+                "GLFW_BUILD_WAYLAND": false,
+                "GLFW_BUILD_WIN32": true
+            }
+        },
+        {
+            "name": "web",
+            "inherits": "base",
+            "displayName": "Web Debug",
+            "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"  ,
+            "cacheVariables": {
+                "PLATFORM": "Web"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "web",
+            "configurePreset": "web"
+        },
+        {
+            "name": "desktop",
+            "configurePreset": "desktop"
+        }
+    ]
+}
