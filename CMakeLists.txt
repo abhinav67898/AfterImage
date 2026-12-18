@@ -20,3 +20,7 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(raylib)
+
+add_executable(AfterImage WIN32 src/main.cpp)
+target_link_libraries(AfterImage PRIVATE raylib)
+target_include_directories(AfterImage PRIVATE include/)
