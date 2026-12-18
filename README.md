@@ -9,11 +9,11 @@ It's a top-down survival Game where your past moments will become your own nemes
 | Component | Technology |
 | --- | --- |
 | Langauge | C++ 17 | 
-| Graphics | C++ 17 | 
-| Editor | C++ 17 | 
-| Desktop Compiler | C++ 17 | 
-| Version Control | C++ 17 | 
-| Web Compiler | C++ 17 | 
-| Build System | C++ 17 | 
-| Time Tracking | C++ 17 | 
-| Distribution | C++ 17 | 
+| Graphics | Raylib | 
+| Editor | Visual Studio Code | 
+| Desktop Compiler | GCC / MSYS2 UCRT64 | 
+| Version Control | Git and Github | 
+| Web Compiler | Emscripten | 
+| Build System | CMake | 
+| Time Tracking | Hackatime | 
+| Distribution | Itch.io HTML5 | 
