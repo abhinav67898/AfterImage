@@ -1,5 +1,6 @@
 #include "Animation.hpp"
 #include "Player.hpp"
+#include "Recorder.hpp"
 
 #include <raylib.h>
 #include <string>
@@ -22,6 +23,8 @@ namespace {
 
     AnimationClip playerIdle;
     Player player;
+    
+    MovementRecorder movementRecorder;
 } 
 
 
@@ -29,24 +32,37 @@ void runFrame() {
     if(IsKeyPressed(KEY_SPACE)) {
         isDarkMode = !isDarkMode; 
     }
-
+    
     const float dt = GetFrameTime();
     updatePlayer(player, dt, playerIdle);
-
+    updateRecording(movementRecorder, player.position, dt);
+    
     BeginDrawing();
             ClearBackground(isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
             DrawFPS(20, 20);
             drawPlayer(player, playerIdle);
+
+            const Color debugColor = isDarkMode ? WHITE : BLACK;
+
+            DrawText(TextFormat("Recording Time: %.2fs", movementRecorder.elapsedTime), 20, 50, 20, debugColor);
+            
+            DrawText(TextFormat("Sample Timer: %.4fs", movementRecorder.sampleTimer), 20, 75, 20, debugColor);
+            
+            DrawText(TextFormat("Samples: %zu / %zu", movementRecorder.positions.size(), MAX_SAMPLES), 20, 100, 20, debugColor);
+            
+            DrawText(TextFormat("Status: %s", isRecordingComplete(movementRecorder) ? "Complete" : "Recording"), 20, 125, 20, debugColor);
     EndDrawing();
 }
-
+        
 int main() {
-
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
+    
     if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true)) {
         CloseWindow();
         return 203;
     }
+
+    startRecording(movementRecorder, player.position);
     
     #ifdef __EMSCRIPTEN__
         emscripten_set_main_loop(runFrame, 0, true);
