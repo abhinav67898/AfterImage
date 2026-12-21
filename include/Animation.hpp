@@ -1,5 +1,9 @@
+#pragma once
+
 #include <vector>
 #include <raylib.h>
+#include <string>
+#include <cstddef>
 
 struct AnimationClip {
     std::vector<Texture2D> frames;
@@ -14,7 +18,7 @@ struct AnimationState {
 };
 
 bool loadAnimation(AnimationClip& clip, const std::string& folderPath, int frameCount, float fps, bool looping);
-void updateAnimation();
-void drawAnimation();
-void resetAnimation();
-void unloadAnimation();
+void updateAnimation(AnimationClip& clip, AnimationState& state, float dt);
+void drawAnimation(AnimationClip& clip, AnimationState& state, Vector2 position);
+void resetAnimation(AnimationState& state);
+void unloadAnimation(AnimationClip& clip);
