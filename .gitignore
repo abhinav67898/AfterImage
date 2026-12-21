@@ -3,3 +3,9 @@ build/
 *.o
 *.a
 .vscode/
+# Krita backups
+*.kra~
+*.png~
+
+# Animation export logs
+*.mp4.log
