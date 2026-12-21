@@ -54,10 +54,8 @@ void runFrame() {
             DrawFPS(20, 20);
             drawPlayer(player, playerIdle);
             for(int i = 0; i < ghosts.size(); i++) {
-                drawGhost(ghosts[igit add include/Ghost.hpp src/Ghost.cpp src/main.cpp CMakeLists.txt
-], ghostIdle);
+                drawGhost(ghosts[i], ghostIdle);
             }
-
             const Color debugColor = isDarkMode ? WHITE : BLACK;
 
             DrawText(TextFormat("Recording Time: %.2fs", movementRecorder.elapsedTime), 20, 50, 20, debugColor);
