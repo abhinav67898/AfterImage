@@ -1,3 +1,6 @@
+#include "Animation.hpp"
+#include "Player.hpp"
+
 #include <raylib.h>
 #include <string>
 #ifdef __EMSCRIPTEN__
@@ -16,6 +19,9 @@ namespace {
     constexpr int TARGET_FPS = 60;
     constexpr const char* TITLE = "AFTERIMAGE";
     bool isDarkMode = false;
+
+    AnimationClip playerIdle;
+    Player player;
 } 
 
 
@@ -24,28 +30,35 @@ void runFrame() {
         isDarkMode = !isDarkMode; 
     }
 
+    const float dt = GetFrameTime();
+    updatePlayer(player, dt, playerIdle);
+
     BeginDrawing();
             ClearBackground(isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
             DrawFPS(20, 20);
-            DrawText(TITLE, (GetScreenWidth() - MeasureText(TITLE, 60)) / 2, (GetScreenHeight() - 60)/2, 60, isDarkMode ? hexToColor("F5F1E8") : hexToColor("242424"));
-
+            drawPlayer(player, playerIdle);
     EndDrawing();
 }
 
 int main() {
 
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
-    SetTargetFPS(TARGET_FPS);
-
+    if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true)) {
+        CloseWindow();
+        return 203;
+    }
+    
     #ifdef __EMSCRIPTEN__
         emscripten_set_main_loop(runFrame, 0, true);
     #else
+
+    SetTargetFPS(TARGET_FPS);
     while(!WindowShouldClose()) {
         runFrame();
     }
     #endif
     
+    unloadAnimation(playerIdle);
     CloseWindow();
-
     return 0;
 }
