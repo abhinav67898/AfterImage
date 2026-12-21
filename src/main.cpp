@@ -1,9 +1,12 @@
 #include "Animation.hpp"
 #include "Player.hpp"
 #include "Recorder.hpp"
+#include "Ghost.hpp"
 
 #include <raylib.h>
 #include <string>
+#include <vector>
+
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #endif
@@ -25,6 +28,8 @@ namespace {
     Player player;
     
     MovementRecorder movementRecorder;
+    std::vector<Ghost> ghosts;
+    AnimationClip ghostIdle;
 } 
 
 
@@ -36,11 +41,22 @@ void runFrame() {
     const float dt = GetFrameTime();
     updatePlayer(player, dt, playerIdle);
     updateRecording(movementRecorder, player.position, dt);
+    for(int i = 0; i < ghosts.size(); i++) {
+        updateGhost(ghosts[i], dt, ghostIdle);
+    }
+    if(isRecordingComplete(movementRecorder)) {
+        spawnGhost(ghosts, movementRecorder);
+        startRecording(movementRecorder, player.position);
+    }
     
     BeginDrawing();
             ClearBackground(isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
             DrawFPS(20, 20);
             drawPlayer(player, playerIdle);
+            for(int i = 0; i < ghosts.size(); i++) {
+                drawGhost(ghosts[igit add include/Ghost.hpp src/Ghost.cpp src/main.cpp CMakeLists.txt
+], ghostIdle);
+            }
 
             const Color debugColor = isDarkMode ? WHITE : BLACK;
 
@@ -51,13 +67,15 @@ void runFrame() {
             DrawText(TextFormat("Samples: %zu / %zu", movementRecorder.positions.size(), MAX_SAMPLES), 20, 100, 20, debugColor);
             
             DrawText(TextFormat("Status: %s", isRecordingComplete(movementRecorder) ? "Complete" : "Recording"), 20, 125, 20, debugColor);
+
+            DrawText(TextFormat("Active Ghosts: %zu", ghosts.size()), 20, 150, 20, debugColor);
     EndDrawing();
 }
         
 int main() {
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
     
-    if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true)) {
+    if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true) || !loadAnimation(ghostIdle, "assets/Sprites/Ghost", 12, 24, true)) {
         CloseWindow();
         return 203;
     }
@@ -75,6 +93,7 @@ int main() {
     #endif
     
     unloadAnimation(playerIdle);
+    unloadAnimation(ghostIdle);
     CloseWindow();
     return 0;
 }

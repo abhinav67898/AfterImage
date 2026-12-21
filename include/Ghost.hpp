@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "Animation.hpp"
+#include "Recorder.hpp"
 
 #include <vector>
 #include <raylib.h>
@@ -11,3 +12,7 @@ struct Ghost {
     float playbackTime = 0.0f;
     AnimationState animationState;
 };
+
+void spawnGhost(std::vector<Ghost>& ghosts, MovementRecorder& recorder);
+void updateGhost(Ghost& ghost, float dt, const AnimationClip& clip);
+void drawGhost(const Ghost& ghost, const AnimationClip& clip);
