@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
     AfterImage
-    VERSION 0.1.0
+    VERSION 0.2.0
     DESCRIPTION "It's a top-down survival Game where your past moments will become your own nemesis"
     LANGUAGES C CXX
 )
@@ -26,4 +26,5 @@ target_link_libraries(AfterImage PRIVATE raylib)
 target_include_directories(AfterImage PRIVATE include/)
 if(EMSCRIPTEN) 
     set_target_properties(AfterImage PROPERTIES SUFFIX ".html" OUTPUT_NAME "index")
+    target_link_options(AfterImage PRIVATE --preload-file ${CMAKE_SOURCE_DIR}/assets@/assets)
 endif()
