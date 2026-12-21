@@ -1,0 +1,22 @@
+X:/Mainfolder/Krita (x64)/bin/ffmpeg.exe -hide_banner -y -y -r 24 -start_number 0 -start_number_range 1 -i Z:/Programming/AfterImage/assets/Sprites/EnergyOrbs/frame%04d.png -c:v libopenh264 -b:v 5000k Z:/Programming/AfterImage/assets/Sprites/EnergyOrbs/energyOrbs.mp4
+=====================================================
+Input #0, image2, from 'Z:/Programming/AfterImage/assets/Sprites/EnergyOrbs/frame%04d.png':
+  Duration: 00:00:00.28, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 48x48 [SAR 11811:11811 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libopenh264))
+Press [q] to stop, [?] for help
+[libopenh264 @ 0000018fed5d4440] [OpenH264] this = 0x0000018FED5F1540, Warning:layerId(0) doesn't support profile(578), change to UNSPECIFIC profile
+[libopenh264 @ 0000018fed5d4440] [OpenH264] this = 0x0000018FED5F1540, Warning:bEnableFrameSkip = 0,bitrate can't be controlled for RC_QUALITY_MODE,RC_BITRATE_MODE and RC_TIMESTAMP_MODE without enabling skip frame.
+Output #0, mp4, to 'Z:/Programming/AfterImage/assets/Sprites/EnergyOrbs/energyOrbs.mp4':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 48x48 [SAR 1:1 DAR 1:1], q=2-31, 5000 kb/s, 24 fps, 12288 tbn
+    Metadata:
+      encoder         : Lavc62.11.100 libopenh264
+    Side data:
+      cpb: bitrate max/min/avg: 5000000/0/5000000 buffer size: 0 vbv_delay: N/A
+[libopenh264 @ 0000018fed5d4440] [OpenH264] this = 0x0000018FED5F1540, Warning:WelsEncoderEncodeExt()MinCr Checking,codec bitstream size is larger than Level limitation
+    Last message repeated 1 times
+[out#0/mp4 @ 0000018fed5c9e40] video:10KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 8.414930%
+frame=    7 fps=0.0 q=-0.0 Lsize=      11KiB time=00:00:00.29 bitrate= 306.7kbits/s speed=53.4x elapsed=0:00:00.00    

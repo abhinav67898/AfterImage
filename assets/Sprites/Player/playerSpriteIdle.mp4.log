@@ -1,0 +1,20 @@
+X:/Mainfolder/Krita (x64)/bin/ffmpeg.exe -hide_banner -y -y -r 24 -start_number 0 -start_number_range 1 -i Z:/Programming/AfterImage/assets/Sprites/Player/frame%04d.png -c:v libopenh264 -b:v 5000k Z:/Programming/AfterImage/assets/Sprites/Player/playerSpriteIdle.mp4
+=====================================================
+Input #0, image2, from 'Z:/Programming/AfterImage/assets/Sprites/Player/frame%04d.png':
+  Duration: 00:00:00.48, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 96x96 [SAR 11811:11811 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libopenh264))
+Press [q] to stop, [?] for help
+[libopenh264 @ 0000021537313c40] [OpenH264] this = 0x0000021538D952F0, Warning:layerId(0) doesn't support profile(578), change to UNSPECIFIC profile
+[libopenh264 @ 0000021537313c40] [OpenH264] this = 0x0000021538D952F0, Warning:bEnableFrameSkip = 0,bitrate can't be controlled for RC_QUALITY_MODE,RC_BITRATE_MODE and RC_TIMESTAMP_MODE without enabling skip frame.
+Output #0, mp4, to 'Z:/Programming/AfterImage/assets/Sprites/Player/playerSpriteIdle.mp4':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 96x96 [SAR 1:1 DAR 1:1], q=2-31, 5000 kb/s, 24 fps, 12288 tbn
+    Metadata:
+      encoder         : Lavc62.11.100 libopenh264
+    Side data:
+      cpb: bitrate max/min/avg: 5000000/0/5000000 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0000021537307500] video:12KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 6.949988%
+frame=   12 fps=0.0 q=-0.0 Lsize=      13KiB time=00:00:00.50 bitrate= 218.6kbits/s speed=63.1x elapsed=0:00:00.00    
