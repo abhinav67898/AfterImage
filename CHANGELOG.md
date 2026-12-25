@@ -1,3 +1,12 @@
+# CHANGELOG - v0.5.0
+
+## Added: 
+- Ghost kills you
+- Death Animation and game over scrren
+- Press "R" to restart
+- Session based high score tracking
+- Game play optimisation using FSN
+
 # CHANGELOG - v0.4.0
 
 ## Added:

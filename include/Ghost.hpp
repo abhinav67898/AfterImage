@@ -11,6 +11,7 @@ struct Ghost {
     Vector2 position = {0,0};
     float playbackTime = 0.0f;
     AnimationState animationState;
+    float spawnProtection = 0.75f;
 };
 
 void spawnGhost(std::vector<Ghost>& ghosts, MovementRecorder& recorder);
