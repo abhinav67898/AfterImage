@@ -21,7 +21,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(AfterImage WIN32 src/main.cpp src/Animation.cpp src/Player.cpp src/Recorder.cpp src/Ghost.cpp src/World.cpp src/Camera.cpp src/Orb.cpp)
+add_executable(AfterImage WIN32 src/main.cpp src/Animation.cpp src/Player.cpp src/Recorder.cpp src/Ghost.cpp src/World.cpp src/Camera.cpp src/Orb.cpp src/Game.cpp)
 target_link_libraries(AfterImage PRIVATE raylib)
 target_include_directories(AfterImage PRIVATE include/)
 if(EMSCRIPTEN) 
