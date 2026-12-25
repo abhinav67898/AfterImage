@@ -2,6 +2,8 @@
 #include "Player.hpp"
 #include "Recorder.hpp"
 #include "Ghost.hpp"
+#include "World.hpp"
+#include "Camera.hpp"
 
 #include <raylib.h>
 #include <string>
@@ -30,6 +32,8 @@ namespace {
     MovementRecorder movementRecorder;
     std::vector<Ghost> ghosts;
     AnimationClip ghostIdle;
+
+    Camera2D camera;
 } 
 
 
@@ -40,6 +44,7 @@ void runFrame() {
     
     const float dt = GetFrameTime();
     updatePlayer(player, dt, playerIdle);
+    updateCamera(camera, player);
     updateRecording(movementRecorder, player.position, dt);
     for(int i = 0; i < ghosts.size(); i++) {
         updateGhost(ghosts[i], dt, ghostIdle);
@@ -51,11 +56,14 @@ void runFrame() {
     
     BeginDrawing();
             ClearBackground(isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
-            DrawFPS(20, 20);
-            drawPlayer(player, playerIdle);
-            for(int i = 0; i < ghosts.size(); i++) {
-                drawGhost(ghosts[i], ghostIdle);
-            }
+            BeginMode2D(camera);
+                drawWorld();
+                DrawFPS(20, 20);
+                for(int i = 0; i < ghosts.size(); i++) {
+                    drawGhost(ghosts[i], ghostIdle);
+                }
+                drawPlayer(player, playerIdle);
+            EndMode2D();
             const Color debugColor = isDarkMode ? WHITE : BLACK;
 
             DrawText(TextFormat("Recording Time: %.2fs", movementRecorder.elapsedTime), 20, 50, 20, debugColor);
@@ -72,6 +80,7 @@ void runFrame() {
         
 int main() {
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
+    initializeCamera(camera);
     
     if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true) || !loadAnimation(ghostIdle, "assets/Sprites/Ghost", 12, 24, true)) {
         CloseWindow();
