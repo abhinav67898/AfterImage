@@ -63,7 +63,7 @@ void drawOrb(const Orb& orb, const AnimationClip& clip) {
     }
     float orbSize = getOrbSize(orb.type);
     Texture2D corresspondingTexture = clip.frames[orb.animationState.currentFrame];
-    Rectangle sourceRec = {0, 0, corresspondingTexture.width, corresspondingTexture.height};
+    Rectangle sourceRec = {0, 0, static_cast<float>(corresspondingTexture.height), static_cast<float>(corresspondingTexture.height)};
     Rectangle destRec = {orb.position.x, orb.position.y, orbSize, orbSize};
     DrawTexturePro(corresspondingTexture, sourceRec, destRec, {orbSize/2.0f, orbSize/2.0f}, 0.0f, WHITE);
 }
