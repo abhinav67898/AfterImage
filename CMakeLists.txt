@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
     AfterImage
-    VERSION 0.3.0
+    VERSION 0.4.0
     DESCRIPTION "It's a top-down survival Game where your past moments will become your own nemesis"
     LANGUAGES C CXX
 )
@@ -21,7 +21,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(AfterImage WIN32 src/main.cpp src/Animation.cpp src/Player.cpp src/Recorder.cpp src/Ghost.cpp)
+add_executable(AfterImage WIN32 src/main.cpp src/Animation.cpp src/Player.cpp src/Recorder.cpp src/Ghost.cpp src/World.cpp src/Camera.cpp src/Orb.cpp)
 target_link_libraries(AfterImage PRIVATE raylib)
 target_include_directories(AfterImage PRIVATE include/)
 if(EMSCRIPTEN) 

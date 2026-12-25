@@ -1,5 +1,6 @@
 #include "Player.hpp"
 #include "Animation.hpp"
+#include "World.hpp"
 
 #include <raymath.h>
 
@@ -21,8 +22,9 @@ void updatePlayer(Player& player, float dt, const AnimationClip& clip) {
         direction =  Vector2Normalize(direction);
         player.position = Vector2Add(Vector2Scale(direction, player.speed * dt), player.position);
     }
-    player.position.x = Clamp(player.position.x, 0.0f, GetScreenWidth() - clip.frames[0].width);
-    player.position.y = Clamp(player.position.y, 0.0f, GetScreenHeight() - clip.frames[0].height);
+
+    player.position.x = Clamp(player.position.x, 0.0f, WORLD_WIDTH - clip.frames[0].width);
+    player.position.y = Clamp(player.position.y, 0.0f, WORLD_HEIGHT - clip.frames[0].height);
 
     updateAnimation(clip, player.animationState, dt);
 }

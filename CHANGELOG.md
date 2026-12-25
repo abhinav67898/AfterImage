@@ -1,3 +1,17 @@
+# CHANGELOG - v0.4.0
+
+## Added:
+- expanded the player world to 2000x2000 pixels.
+- Camera tracking
+- Paper Background
+- 70 Normal ones and 10 big orbs animated lol
+- Ghost dependent multiplier
+- In game score display
+
+## Known Issues:
+- Energy orbs might spawn underneath the player
+- Starting game is boring, will feel challenging once ghosts jump to 10 ie: 2mins approx
+
 # CHANGELOG - v0.3.0
 
 ## Added:
@@ -6,8 +20,11 @@
 - LERP 
 - Debug info for ghosts
 
+<<<<<<< Updated upstream
 
 
+=======
+>>>>>>> Stashed changes
 # CHANGELOG - v0.2.0
 
 ## Added:
