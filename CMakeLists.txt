@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
     AfterImage
-    VERSION 0.3.0
+    VERSION 0.4.0
     DESCRIPTION "It's a top-down survival Game where your past moments will become your own nemesis"
     LANGUAGES C CXX
 )
