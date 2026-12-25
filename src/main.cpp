@@ -34,6 +34,8 @@ namespace {
     AnimationClip ghostIdle;
 
     Camera2D camera;
+
+    World world;
 } 
 
 
@@ -57,7 +59,7 @@ void runFrame() {
     BeginDrawing();
             ClearBackground(isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
             BeginMode2D(camera);
-                drawWorld();
+                drawWorld(world);
                 DrawFPS(20, 20);
                 for(int i = 0; i < ghosts.size(); i++) {
                     drawGhost(ghosts[i], ghostIdle);
@@ -81,6 +83,7 @@ void runFrame() {
 int main() {
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
     initializeCamera(camera);
+    initializeWorld(world);
     
     if(!loadAnimation(playerIdle, "assets/Sprites/Player", 12, 24, true) || !loadAnimation(ghostIdle, "assets/Sprites/Ghost", 12, 24, true)) {
         CloseWindow();
@@ -101,6 +104,7 @@ int main() {
     
     unloadAnimation(playerIdle);
     unloadAnimation(ghostIdle);
+    unloadWorld(world);
     CloseWindow();
     return 0;
 }
