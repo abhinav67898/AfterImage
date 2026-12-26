@@ -45,6 +45,7 @@ struct Game {
     bool isDarkMode = false;
 
     MainMenu menu;
+    PauseMenu pauseMenu;
 };
 
 struct GameResources {

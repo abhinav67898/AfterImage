@@ -55,6 +55,10 @@ void resetGame(Game& game) {
 void updateGame(Game& game, const GameResources& resources, float dt) {
     switch(game.state) {
         case GameState::PLAYING: {
+            if(IsKeyPressed(KEY_ESCAPE)) {
+                game.state = GameState::PAUSED;
+                return;
+            }
             updatePlayer(game.player, dt, resources.playerIdle);
             Vector2 playerCenter = {
                 game.player.position.x + PLAYER_WIDTH/2.0f,
@@ -133,6 +137,21 @@ void updateGame(Game& game, const GameResources& resources, float dt) {
             }
             return;
         }
+        case GameState::PAUSED: {
+            switch(updatePauseMenu(game.pauseMenu)) {
+                case MenuAction::RESUME: 
+                    game.state = GameState::PLAYING;
+                    return;
+                case MenuAction::RESTART:
+                    resetGame(game);
+                    return;
+                case MenuAction::MAIN_MENU:
+                    game.state = GameState::MAIN_MENU;
+                    return;
+                default:
+                    return;
+            }
+        }
         default:
             return;
     }
@@ -149,7 +168,7 @@ void drawGame(const Game& game, const GameResources& resources) {
         if(game.state == GameState::SETTINGS || game.state == GameState::HOW_TO_PLAY) {
             drawWorld(resources.world);
 
-            const char* title = game.state == GameState::SETTINGS ? "SETTINGS" : "HOW TO PLAY";
+            const char* title = game.state == GameState::SETTINGS ? "COMING SOON :P" : "COMING SOON :)";
                 
             const char* backText = "PRESS BACKSPACE TO RETURN";
                 
@@ -171,6 +190,7 @@ void drawGame(const Game& game, const GameResources& resources) {
                 drawGhost(game.ghosts[i], resources.ghostIdle);
             }
             switch(game.state) {
+                case GameState::PAUSED:
                 case GameState::PLAYING:
                     drawPlayer(game.player, resources.playerIdle);
                     break;
@@ -226,6 +246,9 @@ void drawGame(const Game& game, const GameResources& resources) {
     
             DrawText(TextFormat("Active Ghosts: %zu", game.ghosts.size()), 20, 70, 20, debugColor);
             DrawText(TextFormat("Highest Score: %i", game.highScore), 20, 95, 20, debugColor);
+        }
+        if(game.state == GameState::PAUSED) {
+            drawPauseMenu(game.pauseMenu, resources);
         }
             
     EndDrawing();

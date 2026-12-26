@@ -53,3 +53,45 @@ void drawMainMenu(const MainMenu& menu, const GameResources& resources) {
 
     drawCursor(resources.ui);
 }
+
+void initializePauseMenu(PauseMenu& menu) {
+    constexpr float buttonWidth = 320.0f;
+    constexpr float buttonHeight = 90.0f;
+    const float buttonX = (GetScreenWidth() - buttonWidth) / 2.0f;
+
+    menu.resumeButton.text = "RESUME";
+    menu.resumeButton.bounds = {buttonX, 220, buttonWidth, buttonHeight};
+    
+    menu.restartButton.text = "RESTART";
+    menu.restartButton.bounds = {buttonX, 325, buttonWidth, buttonHeight};
+    
+    menu.mainMenuButton.text = "MAIN MENU";
+    menu.mainMenuButton.bounds = {buttonX, 430, buttonWidth, buttonHeight};
+}
+
+MenuAction updatePauseMenu(PauseMenu& menu) {
+    if(IsKeyPressed(KEY_ESCAPE)) {
+        return MenuAction::RESUME;
+    }
+    if(updateButtons(menu.resumeButton)) {
+        return MenuAction::RESUME;
+    } 
+    if(updateButtons(menu.restartButton)) {
+        return MenuAction::RESTART;
+    }
+    if(updateButtons(menu.mainMenuButton)) {
+        return MenuAction::MAIN_MENU;
+    }
+    return MenuAction::NONE;
+}
+
+void drawPauseMenu(const PauseMenu& menu, const GameResources& resources) {
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.65f));
+
+    DrawTextEx(resources.ui.handwrittenFont, "PAUSED", {20, 20}, 64, 2.0f, WHITE);
+    drawButton(menu.resumeButton, resources.ui);
+    drawButton(menu.restartButton, resources.ui);
+    drawButton(menu.mainMenuButton, resources.ui);
+
+    drawCursor(resources.ui);
+}

@@ -29,11 +29,13 @@ void runFrame() {
         
 int main() {
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
+    SetExitKey(KEY_NULL);
     if(!loadGameResources(resources)) {
         CloseWindow();
         return 204;
     }
 
+    initializePauseMenu(game.pauseMenu);
     initializeMenu(game.menu);
     HideCursor();
     
