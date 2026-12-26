@@ -1,3 +1,10 @@
+# CHANGELOG - v0.6.0
+
+## Added: 
+- MAIN MENU
+- Custom cursor and handwriting typography
+- Pause and resume functinality
+
 # CHANGELOG - v0.5.0
 
 ## Added: 

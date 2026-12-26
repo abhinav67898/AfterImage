@@ -29,12 +29,15 @@ void runFrame() {
         
 int main() {
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, TITLE);
+    SetExitKey(KEY_NULL);
     if(!loadGameResources(resources)) {
         CloseWindow();
         return 204;
     }
 
-    resetGame(game);
+    initializePauseMenu(game.pauseMenu);
+    initializeMenu(game.menu);
+    HideCursor();
     
     #ifdef __EMSCRIPTEN__
         emscripten_set_main_loop(runFrame, 0, true);

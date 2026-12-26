@@ -4,7 +4,6 @@
 
 #include "Game.hpp"
 
-
 Color hexToColor(std::string hex){
     if(hex[0] == '#') hex.erase(0, 1);
     unsigned int hexValue = std::stoul(hex + "FF", nullptr, 16);
@@ -17,9 +16,10 @@ bool loadGameResources(GameResources& resources) {
     || !loadAnimation(resources.playerIdle, "assets/Sprites/Player", 12, 24, true) 
     || !loadAnimation(resources.ghostIdle, "assets/Sprites/Ghost", 12, 24, true) 
     || !loadAnimation(resources.orbIdle, "assets/Sprites/EnergyOrbs", 7, 24, true)
-    || !loadAnimation(resources.deathClip, "assets/Sprites/deathAnimation", 4, 8, false)) {
+    || !loadAnimation(resources.deathClip, "assets/Sprites/deathAnimation", 4, 8, false)
+    || !loadUIResources(resources.ui)) {
         unloadGameResources(resources);
-        return false;
+        return false; 
     } else {
         return true;
     }
@@ -31,6 +31,7 @@ void unloadGameResources(GameResources& resources) {
     unloadWorld(resources.world);
     unloadAnimation(resources.orbIdle);
     unloadAnimation(resources.deathClip);
+    unloadUIResources(resources.ui);
 }
 
 void resetGame(Game& game) {
@@ -54,6 +55,10 @@ void resetGame(Game& game) {
 void updateGame(Game& game, const GameResources& resources, float dt) {
     switch(game.state) {
         case GameState::PLAYING: {
+            if(IsKeyPressed(KEY_ESCAPE)) {
+                game.state = GameState::PAUSED;
+                return;
+            }
             updatePlayer(game.player, dt, resources.playerIdle);
             Vector2 playerCenter = {
                 game.player.position.x + PLAYER_WIDTH/2.0f,
@@ -104,6 +109,49 @@ void updateGame(Game& game, const GameResources& resources, float dt) {
             }
             return;
         }
+        case GameState::MAIN_MENU: {
+            const MenuAction action = updateMainMenu(game.menu, resources, dt);
+            switch(action) {
+                case MenuAction::PLAY:
+                    resetGame(game);
+                    return;
+                case MenuAction::SETTINGS:
+                    game.state = GameState::SETTINGS;
+                    return;
+                case MenuAction::HOW_TO_PLAY:
+                    game.state = GameState::HOW_TO_PLAY;
+                    return;
+                default:
+                    return;
+            }
+        }
+        case GameState::SETTINGS: {
+            if(IsKeyPressed(KEY_BACKSPACE)) {
+                game.state = GameState::MAIN_MENU;
+            }
+            return;
+        }
+        case GameState::HOW_TO_PLAY: {
+            if(IsKeyPressed(KEY_BACKSPACE)) {
+                game.state = GameState::MAIN_MENU;
+            }
+            return;
+        }
+        case GameState::PAUSED: {
+            switch(updatePauseMenu(game.pauseMenu)) {
+                case MenuAction::RESUME: 
+                    game.state = GameState::PLAYING;
+                    return;
+                case MenuAction::RESTART:
+                    resetGame(game);
+                    return;
+                case MenuAction::MAIN_MENU:
+                    game.state = GameState::MAIN_MENU;
+                    return;
+                default:
+                    return;
+            }
+        }
         default:
             return;
     }
@@ -112,6 +160,27 @@ void updateGame(Game& game, const GameResources& resources, float dt) {
 void drawGame(const Game& game, const GameResources& resources) {
     BeginDrawing();
         ClearBackground(game.isDarkMode ? hexToColor("242424") : hexToColor("F5F1E8"));
+        if(game.state == GameState::MAIN_MENU) {
+            drawMainMenu(game.menu, resources);
+            EndDrawing();
+            return;
+        }
+        if(game.state == GameState::SETTINGS || game.state == GameState::HOW_TO_PLAY) {
+            drawWorld(resources.world);
+
+            const char* title = game.state == GameState::SETTINGS ? "COMING SOON :P" : "COMING SOON :)";
+                
+            const char* backText = "PRESS BACKSPACE TO RETURN";
+                
+            DrawText(title,(GetScreenWidth() - MeasureText(title, 64)) / 2,100, 64, BLACK);
+            
+            DrawText(backText, (GetScreenWidth() - MeasureText(backText, 24)) / 2,600, 24, BLACK);
+            
+            drawCursor(resources.ui);
+            
+            EndDrawing();
+            return;
+        }
         BeginMode2D(game.camera);
             drawWorld(resources.world);
             for(int i = 0; i < game.orbs.size(); i++) {
@@ -121,6 +190,7 @@ void drawGame(const Game& game, const GameResources& resources) {
                 drawGhost(game.ghosts[i], resources.ghostIdle);
             }
             switch(game.state) {
+                case GameState::PAUSED:
                 case GameState::PLAYING:
                     drawPlayer(game.player, resources.playerIdle);
                     break;
@@ -176,6 +246,9 @@ void drawGame(const Game& game, const GameResources& resources) {
     
             DrawText(TextFormat("Active Ghosts: %zu", game.ghosts.size()), 20, 70, 20, debugColor);
             DrawText(TextFormat("Highest Score: %i", game.highScore), 20, 95, 20, debugColor);
+        }
+        if(game.state == GameState::PAUSED) {
+            drawPauseMenu(game.pauseMenu, resources);
         }
             
     EndDrawing();
