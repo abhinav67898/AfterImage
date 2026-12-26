@@ -90,3 +90,8 @@ void drawButton(const Button& button, const UIResources& ui) {
     Vector2 textDimensions = MeasureTextEx(ui.handwrittenFont, button.text.c_str(), 36, 2.0f);
     DrawTextEx(ui.handwrittenFont, button.text.c_str(), {(buttonCenter.x - textDimensions.x/2), (buttonCenter.y - textDimensions.y/2)}, 36, 2.0f, button.hovered ? hexToColor("C93636") : hexToColor("242424"));
 }
+
+void drawCursor(const UIResources& ui) {
+    Vector2 mousePosition = GetMousePosition();
+    DrawTextureV(ui.cursor, mousePosition, WHITE);
+}

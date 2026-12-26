@@ -25,8 +25,9 @@ enum class GameState {
     HOW_TO_PLAY
 };
 
+
 struct Game {
-    GameState state = GameState::PLAYING;
+    GameState state = GameState::MAIN_MENU;
 
     Player player;
     

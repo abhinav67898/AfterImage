@@ -31,3 +31,5 @@ void unloadUIResources(UIResources& ui);
 
 bool updateButtons(Button& button);
 void drawButton(const Button& button, const UIResources& ui);
+
+void drawCursor(const UIResources& ui);

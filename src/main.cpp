@@ -34,7 +34,8 @@ int main() {
         return 204;
     }
 
-    resetGame(game);
+    initializeMenu(game.menu);
+    HideCursor();
     
     #ifdef __EMSCRIPTEN__
         emscripten_set_main_loop(runFrame, 0, true);

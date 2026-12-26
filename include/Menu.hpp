@@ -4,6 +4,8 @@
 #include "Animation.hpp"
 #include "UI.hpp"
 
+struct GameResources;
+
 struct MainMenu {
     Button playButton;
     Button settingsButton;
@@ -13,7 +15,7 @@ struct MainMenu {
     float elapsedTime = 0.0f;
 };
 
-enum MenuAction {
+enum class MenuAction {
     NONE,
     PLAY,
     SETTINGS,
