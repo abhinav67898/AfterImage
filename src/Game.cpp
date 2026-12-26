@@ -4,7 +4,6 @@
 
 #include "Game.hpp"
 
-
 Color hexToColor(std::string hex){
     if(hex[0] == '#') hex.erase(0, 1);
     unsigned int hexValue = std::stoul(hex + "FF", nullptr, 16);

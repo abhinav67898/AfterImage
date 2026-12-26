@@ -7,6 +7,8 @@
 #include "World.hpp"
 #include "Camera.hpp"
 #include "Orb.hpp"
+#include "UI.hpp"
+#include "Menu.hpp"
 
 #include <raylib.h>
 #include <string>
@@ -16,7 +18,11 @@
 enum class GameState {
     PLAYING,
     DYING,
-    GAME_OVER
+    GAME_OVER,
+    MAIN_MENU,
+    PAUSED,
+    SETTINGS,
+    HOW_TO_PLAY
 };
 
 struct Game {
@@ -36,6 +42,8 @@ struct Game {
 
     AnimationState deathAnimation;
     bool isDarkMode = false;
+
+    MainMenu menu;
 };
 
 struct GameResources {
@@ -44,6 +52,8 @@ struct GameResources {
     AnimationClip orbIdle;
     AnimationClip deathClip;
     World world;
+
+    UIResources ui;
 };
 
 void resetGame(Game& game);
@@ -51,3 +61,4 @@ void updateGame(Game& game, const GameResources& resources, float dt);
 void drawGame(const Game& game, const GameResources& resources);
 bool loadGameResources(GameResources& resources);
 void unloadGameResources(GameResources& resources);
+Color hexToColor(std::string hex);
